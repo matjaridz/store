@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#1e3a8a">
+  <title>متابعة حالة الصيانة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --indigo: #4f46e5;
+      --ok: #10b981;
+      --ok-dark: #047857;
+      --ok-soft: #ecfdf5;
+      --warn: #f59e0b;
+      --warn-soft: #fffbeb;
+      --danger: #ef4444;
+      --danger-soft: #fef2f2;
+      --radius: 20px;
+      --shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(37, 99, 235, 0.10), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.09), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px 14px 36px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden { display: none !important; }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* Top Header Card */
+    .hero-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 14px 30px -10px rgba(30, 58, 138, 0.45);
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-header::after {
+      content: '';
+      position: absolute;
+      inset-inline-end: -34px;
+      top: -34px;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 11px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.78);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .shop-name {
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      position: relative;
+      z-index: 1;
+      word-break: break-word;
+    }
+
+    .hero-sub {
+      font-size: 12.5px;
+      color: rgba(226, 232, 240, 0.88);
+      margin-top: 3px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 13px;
+    }
+
+    /* Ready Celebratory Banner */
+    .ready-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px -8px rgba(16, 185, 129, 0.55);
+      margin-bottom: 13px;
+    }
+
+    .ready-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ready-title {
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    .ready-desc {
+      font-size: 12px;
+      opacity: 0.94;
+      margin-top: 2px;
+    }
+
+    /* Status Pill Header */
+    .status-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .status-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .st-diagnosing { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .st-diagnosing .dot { background: #2563eb; }
+    .st-repairing { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+    .st-repairing .dot { background: #f97316; animation: pulseDot 1.6s infinite; }
+    .st-waiting_parts { background: #fdf2f8; color: #be123c; border: 1px solid #fbcfe8; }
+    .st-waiting_parts .dot { background: #e11d48; }
+    .st-ready { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .st-ready .dot { background: #10b981; animation: pulseDot 1.5s infinite; }
+    .st-completed { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+    .st-completed .dot { background: #475569; }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+
+    /* 5-Step Progress Stepper */
+    .stepper {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      position: relative;
+      padding-bottom: 16px;
+    }
+
+    .step-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .step-item:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 14px;
+      top: 30px;
+      bottom: 2px;
+      width: 2.5px;
+      background: var(--border);
+      border-radius: 2px;
+    }
+
+    .step-item.is-done:not(:last-child)::before {
+      background: var(--ok);
+    }
+
+    .step-item.is-active:not(:last-child)::before {
+      background: linear-gradient(180deg, var(--step-accent, var(--primary)) 0%, var(--border) 100%);
+    }
+
+    .step-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      flex-shrink: 0;
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
+      transition: all 0.25s ease;
+    }
+
+    .step-item.is-done .step-circle {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #ffffff;
+    }
+
+    .step-item.is-active .step-circle {
+      background: var(--step-accent, var(--primary));
+      border-color: var(--step-accent, var(--primary));
+      color: #ffffff;
+      box-shadow: 0 0 0 5px color-mix(in srgb, var(--step-accent, var(--primary)) 18%, transparent);
+    }
+
+    .step-content {
+      padding-top: 3px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .step-label {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .step-item.is-done .step-label {
+      color: var(--text);
+    }
+
+    .step-item.is-active .step-label {
+      color: var(--step-accent, var(--primary));
+      font-size: 14.5px;
+    }
+
+    .step-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    /* Info Rows */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .info-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      min-width: 0;
+    }
+
+    .info-box.full {
+      grid-column: 1 / -1;
+    }
+
+    .info-k {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .info-v {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .ltr-val {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    /* Technician Note Card */
+    .note-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border: 1.5px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      margin-bottom: 13px;
+    }
+
+    .note-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #1e40af;
+      margin-bottom: 6px;
+    }
+
+    .note-body {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Cost Card */
+    .cost-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 13px;
+      box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.45);
+    }
+
+    .cost-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: rgba(226, 232, 240, 0.9);
+    }
+
+    .cost-value {
+      font-size: 20px;
+      font-weight: 900;
+      color: #34d399;
+      white-space: nowrap;
+    }
+
+    /* Action Buttons */
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+
+    .actions-row.single {
+      grid-template-columns: 1fr;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 14px;
+      border-radius: 15px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-call {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.55);
+    }
+
+    .btn-wa {
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -6px rgba(22, 163, 74, 0.55);
+    }
+
+    .btn-store {
+      width: 100%;
+      background: var(--surface);
+      color: #1e3a8a;
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.12);
+    }
+
+    .btn-retry {
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      color: #ffffff;
+      padding: 11px 22px;
+      margin-top: 14px;
+    }
+
+    /* State Cards (Loading / Not Found / Error) */
+    .state-card {
+      text-align: center;
+      padding: 34px 20px;
+    }
+
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 4px solid #e2e8f0;
+      border-top-color: var(--primary);
+      margin: 0 auto 14px;
+      animation: spin 0.85s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .state-ico {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .state-ico.warn { background: var(--warn-soft); color: var(--warn); }
+    .state-ico.err { background: var(--danger-soft); color: var(--danger); }
+
+    .state-title {
+      font-size: 16.5px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .state-desc {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+
+    @media (max-width: 380px) {
+      .info-grid, .actions-row { grid-template-columns: 1fr; }
+      .shop-name { font-size: 18.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="hero-header">
+      <div class="hero-top">
+        <span class="brand-chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <span id="hdrBadge">متابعة الصيانة</span>
+        </span>
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="ar">عربي</button>
+          <button type="button" class="lang-btn" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+      <h1 class="shop-name" id="shopNameEl">ورشة الصيانة</h1>
+      <p class="hero-sub" id="heroSubEl">تحديث فوري لحالة جهازك</p>
+    </header>
+
+    <!-- Loading State -->
+    <section id="loadingView" class="card state-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <div class="state-title" id="loadingTitle">جاري تحميل حالة جهازك...</div>
+      <p class="state-desc" id="loadingDesc">يرجى الانتظار لحظة بينما نتحقق من آخر تحديث من الورشة.</p>
+    </section>
+
+    <!-- Not Found State -->
+    <section id="notFoundView" class="card state-card hidden">
+      <div class="state-ico warn" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v4"/><path d="M11 16h.01"/></svg>
+      </div>
+      <div class="state-title" id="notFoundTitle">لم يُعثر على هذه التذكرة</div>
+      <p class="state-desc" id="notFoundDesc">قد يكون الرابط غير مكتمل، أو تم تسليم الجهاز وانتهت مدة الأرشفة (30 يوماً).</p>
+    </section>
+
+    <!-- Error State -->
+    <section id="errorView" class="card state-card hidden">
+      <div class="state-ico err" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div class="state-title" id="errorTitle">تعذّر الاتصال حالياً</div>
+      <p class="state-desc" id="errorDesc">تأكد من اتصالك بالإنترنت ثم حاول مرة أخرى.</p>
+      <button type="button" id="retryBtn" class="btn btn-retry">إعادة المحاولة</button>
+    </section>
+
+    <!-- Ticket Main View -->
+    <main id="ticketView" class="hidden">
+      <!-- Ready For Pickup Highlight -->
+      <div id="readyBanner" class="ready-banner hidden">
+        <div class="ready-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div>
+          <div class="ready-title" id="readyTitle">جهازك جاهز للاستلام الآن!</div>
+          <div class="ready-desc" id="readyDesc">يرجى التوجه إلى المحل مع إحضار إيصال الصيانة.</div>
+        </div>
+      </div>
+
+      <!-- Progress Stepper Card -->
+      <section class="card">
+        <div class="status-head">
+          <span class="section-title" id="progressTitle">مراحل الصيانة</span>
+          <span class="status-badge" id="statusBadge">
+            <span class="dot"></span>
+            <span id="statusBadgeText">—</span>
+          </span>
+        </div>
+        <div class="stepper" id="stepperList"></div>
+      </section>
+
+      <!-- Ticket Details Card -->
+      <section class="card">
+        <div class="info-grid">
+          <div class="info-box">
+            <div class="info-k" id="lblTicketNo">رقم الإيصال</div>
+            <div class="info-v"><span class="ltr-val" id="valTicketNo">—</span></div>
+          </div>
+          <div class="info-box">
+            <div class="info-k" id="lblDevice">الجهاز</div>
+            <div class="info-v" id="valDevice">—</div>
+          </div>
+          <div class="info-box full">
+            <div class="info-k" id="lblUpdated">آخر تحديث</div>
+            <div class="info-v"><span class="ltr-val" id="valUpdated">—</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technician Note Card (Hidden if empty) -->
+      <section id="noteCard" class="note-card hidden">
+        <div class="note-head">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span id="lblTechNote">ملاحظة من الفني</span>
+        </div>
+        <div class="note-body" id="valTechNote"></div>
+      </section>
+
+      <!-- Cost Card (Hidden unless showPrice === true && cost > 0) -->
+      <section id="costCard" class="cost-card hidden">
+        <span class="cost-label" id="lblCost">التكلفة التقديرية / النهائية</span>
+        <span class="cost-value"><span class="ltr-val" id="valCost">—</span></span>
+      </section>
+
+      <!-- Quick Contact Actions -->
+      <div id="contactActions" class="actions-row hidden">
+        <a id="btnCall" href="#" class="btn btn-call hidden">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span id="lblCall">اتصال بالمحل</span>
+        </a>
+        <a id="btnWa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa hidden">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span id="lblWa">مراسلة واتساب</span>
+        </a>
+      </div>
+    </main>
+
+    <!-- Store Catalog Button -->
+    <a id="btnStore" href="#" class="btn btn-store hidden">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg>
+      <span id="lblStore">تصفّح متجر المحل</span>
+    </a>
+
+    <p class="footer-note" id="footerNote">متابعة آمنة وخاصة — لا تُعرض أي بيانات شخصية على الإنترنت</p>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var I18N = {
+        ar: {
+          dir: 'rtl',
+          pageTitle: 'متابعة حالة الصيانة',
+          hdrBadge: 'متابعة الصيانة',
+          defaultShop: 'ورشة الصيانة',
+          heroSub: 'تحديث مباشر لحالة جهازك خطوة بخطوة',
+          loadingTitle: 'جاري تحميل حالة جهازك...',
+          loadingDesc: 'يرجى الانتظار لحظة بينما نتحقق من آخر تحديث من الورشة.',
+          notFoundTitle: 'لم يُعثر على هذه التذكرة',
+          notFoundDesc: 'قد يكون الرابط غير مكتمل، أو تم تسليم الجهاز وانتهت مدة الأرشفة (30 يوماً).',
+          errorTitle: 'تعذّر الاتصال حالياً',
+          errorDesc: 'تأكد من اتصالك بالإنترنت ثم اضغط إعادة المحاولة.',
+          retry: 'إعادة المحاولة',
+          readyTitle: 'جهازك جاهز للاستلام الآن!',
+          readyDesc: 'يرجى التوجه إلى المحل مع إحضار إيصال الصيانة.',
+          progressTitle: 'مراحل الصيانة',
+          lblTicketNo: 'رقم الإيصال',
+          lblDevice: 'الجهاز',
+          lblUpdated: 'آخر تحديث',
+          lblTechNote: 'ملاحظة من الفني',
+          lblCost: 'التكلفة التقديرية / النهائية',
+          lblCall: 'اتصال بالمحل',
+          lblWa: 'مراسلة واتساب',
+          lblStore: 'تصفّح متجر المحل',
+          footerNote: 'متابعة آمنة وخاصة — لا تُعرض أي بيانات شخصية على الإنترنت',
+          waTemplate: 'مرحباً، أستفسر عن حالة تذكرة الصيانة رقم #{ticketNo}.',
+          steps: [
+            { code: 'diagnosing', label: 'قيد التشخيص', sub: 'استلام الجهاز وفحص العطل', accent: '#2563eb' },
+            { code: 'repairing', label: 'قيد الإصلاح', sub: 'الفني يعمل على إصلاح جهازك', accent: '#f97316' },
+            { code: 'waiting_parts', label: 'بانتظار القطع', sub: 'بانتظار توفر قطعة الغيار المناسبة', accent: '#e11d48' },
+            { code: 'ready', label: 'جاهز للاستلام', sub: 'تم الإصلاح وجهازك بانتظارك', accent: '#10b981' },
+            { code: 'completed', label: 'تم التسليم', sub: 'تم تسليم الجهاز بنجاح', accent: '#475569' }
+          ]
+        },
+        en: {
+          dir: 'ltr',
+          pageTitle: 'Repair Status Tracker',
+          hdrBadge: 'Repair Tracker',
+          defaultShop: 'Repair Workshop',
+          heroSub: 'Live step-by-step status of your device',
+          loadingTitle: 'Loading your repair status...',
+          loadingDesc: 'Please wait a moment while we fetch the latest workshop update.',
+          notFoundTitle: 'Repair ticket not found',
+          notFoundDesc: 'The link may be incomplete, or the device was delivered over 30 days ago.',
+          errorTitle: 'Unable to connect right now',
+          errorDesc: 'Please check your internet connection and try again.',
+          retry: 'Try Again',
+          readyTitle: 'Your device is ready for pickup!',
+          readyDesc: 'Please visit the shop and bring your repair receipt.',
+          progressTitle: 'Repair Progress',
+          lblTicketNo: 'Receipt #',
+          lblDevice: 'Device',
+          lblUpdated: 'Last Updated',
+          lblTechNote: 'Technician Note',
+          lblCost: 'Estimated / Final Cost',
+          lblCall: 'Call Shop',
+          lblWa: 'WhatsApp',
+          lblStore: 'Browse Shop Store',
+          footerNote: 'Private & secure tracking — no personal customer data is exposed online',
+          waTemplate: 'Hello, I am checking on repair ticket #{ticketNo}.',
+          steps: [
+            { code: 'diagnosing', label: 'Diagnosing', sub: 'Device received & being inspected', accent: '#2563eb' },
+            { code: 'repairing', label: 'In Repair', sub: 'Technician is repairing your device', accent: '#f97316' },
+            { code: 'waiting_parts', label: 'Awaiting Parts', sub: 'Waiting for required spare part', accent: '#e11d48' },
+            { code: 'ready', label: 'Ready for Pickup', sub: 'Repair complete — ready to collect', accent: '#10b981' },
+            { code: 'completed', label: 'Delivered', sub: 'Device handed back to customer', accent: '#475569' }
+          ]
+        },
+        fr: {
+          dir: 'ltr',
+          pageTitle: 'Suivi de réparation',
+          hdrBadge: 'Suivi Réparation',
+          defaultShop: 'Atelier de réparation',
+          heroSub: 'Suivi en direct de l’état de votre appareil',
+          loadingTitle: 'Chargement du statut...',
+          loadingDesc: 'Veuillez patienter pendant la vérification de la dernière mise à jour.',
+          notFoundTitle: 'Ticket introuvable',
+          notFoundDesc: 'Le lien est peut-être incomplet ou l’appareil a été livré depuis plus de 30 jours.',
+          errorTitle: 'Connexion impossible',
+          errorDesc: 'Vérifiez votre connexion Internet puis réessayez.',
+          retry: 'Réessayer',
+          readyTitle: 'Votre appareil est prêt à être récupéré !',
+          readyDesc: 'Veuillez passer au magasin muni de votre bon de réparation.',
+          progressTitle: 'Étapes de réparation',
+          lblTicketNo: 'N° Reçu',
+          lblDevice: 'Appareil',
+          lblUpdated: 'Dernière mise à jour',
+          lblTechNote: 'Note du technicien',
+          lblCost: 'Coût estimé / final',
+          lblCall: 'Appeler',
+          lblWa: 'WhatsApp',
+          lblStore: 'Parcourir la boutique',
+          footerNote: 'Suivi sécurisé et privé — aucune donnée personnelle n’est affichée en ligne',
+          waTemplate: 'Bonjour, je souhaite suivre le ticket de réparation #{ticketNo}.',
+          steps: [
+            { code: 'diagnosing', label: 'Diagnostic', sub: 'Appareil reçu et en cours de diagnostic', accent: '#2563eb' },
+            { code: 'repairing', label: 'En réparation', sub: 'Le technicien répare votre appareil', accent: '#f97316' },
+            { code: 'waiting_parts', label: 'En attente de pièces', sub: 'En attente de la pièce de rechange', accent: '#e11d48' },
+            { code: 'ready', label: 'Prêt à récupérer', sub: 'Réparation terminée, prêt au retrait', accent: '#10b981' },
+            { code: 'completed', label: 'Livré', sub: 'Appareil remis avec succès', accent: '#475569' }
+          ]
+        }
+      };
+
+      var STEP_ORDER = ['diagnosing', 'repairing', 'waiting_parts', 'ready', 'completed'];
+      var SCRIPT_ID_RE = /^[A-Za-z0-9_-]{15,140}$/;
+      var TOKEN_RE = /^[A-Za-z0-9_-]{8,80}$/;
+
+      var params = new URLSearchParams(window.location.search);
+      var scriptId = (params.get('s') || '').trim();
+      var trackToken = (params.get('t') || '').trim();
+      var rawLang = (params.get('lang') || 'ar').trim().toLowerCase();
+      var currentLang = (rawLang === 'en' || rawLang === 'fr' || rawLang === 'ar') ? rawLang : 'ar';
+
+      var state = {
+        view: 'loading',
+        ticket: null,
+        shop: null
+      };
+
+      function byId(id) {
+        return document.getElementById(id);
+      }
+
+      function formatCurrencyLabel(code, lang) {
+        var c = String(code || 'DA').trim();
+        if (lang === 'ar' && (c.toUpperCase() === 'DA' || c.toUpperCase() === 'DZD')) return 'دج';
+        return c || (lang === 'ar' ? 'دج' : 'DA');
+      }
+
+      function formatDateStr(isoStr, lang) {
+        if (!isoStr) return '—';
+        var d = new Date(isoStr);
+        if (isNaN(d.getTime())) return String(isoStr);
+        var dd = String(d.getDate()).padStart(2, '0');
+        var mm = String(d.getMonth() + 1).padStart(2, '0');
+        var yyyy = d.getFullYear();
+        var hh = String(d.getHours()).padStart(2, '0');
+        var mi = String(d.getMinutes()).padStart(2, '0');
+        return dd + '/' + mm + '/' + yyyy + ' ' + hh + ':' + mi;
+      }
+
+      function sanitizePhoneForTel(phone) {
+        return String(phone || '').replace(/[^\d+]/g, '');
+      }
+
+      function sanitizePhoneForWa(wa, phone) {
+        var raw = String(wa || phone || '').replace(/[^0-9]/g, '');
+        if (!raw) return '';
+        if (raw.indexOf('00213') === 0) return raw.slice(2);
+        if (raw.indexOf('0') === 0 && raw.length === 10) return '213' + raw.slice(1);
+        if (raw.indexOf('213') !== 0 && raw.length === 9) return '213' + raw;
+        return raw;
+      }
+
+      function setView(name) {
+        state.view = name;
+        byId('loadingView').classList.toggle('hidden', name !== 'loading');
+        byId('notFoundView').classList.toggle('hidden', name !== 'not_found');
+        byId('errorView').classList.toggle('hidden', name !== 'error');
+        byId('ticketView').classList.toggle('hidden', name !== 'ticket');
+      }
+
+      function buildStepperDom(statusCode, dict) {
+        var container = byId('stepperList');
+        while (container.firstChild) container.removeChild(container.firstChild);
+
+        var activeIdx = STEP_ORDER.indexOf(statusCode);
+        if (activeIdx === -1) activeIdx = 1;
+
+        dict.steps.forEach(function (st, idx) {
+          var item = document.createElement('div');
+          var isDone = (statusCode === 'completed') ? true : (idx < activeIdx);
+          var isActive = (statusCode !== 'completed') && (idx === activeIdx);
+          item.className = 'step-item' + (isDone ? ' is-done' : '') + (isActive ? ' is-active' : '');
+          item.style.setProperty('--step-accent', st.accent);
+
+          var circle = document.createElement('div');
+          circle.className = 'step-circle';
+          circle.textContent = isDone ? '✓' : String(idx + 1);
+
+          var content = document.createElement('div');
+          content.className = 'step-content';
+
+          var lbl = document.createElement('div');
+          lbl.className = 'step-label';
+          lbl.textContent = st.label;
+
+          var sub = document.createElement('div');
+          sub.className = 'step-sub';
+          sub.textContent = st.sub;
+
+          content.appendChild(lbl);
+          content.appendChild(sub);
+          item.appendChild(circle);
+          item.appendChild(content);
+          container.appendChild(item);
+        });
+      }
+
+      function renderUI() {
+        var d = I18N[currentLang] || I18N.ar;
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = d.dir;
+        document.title = d.pageTitle;
+
+        // Language switcher active state
+        var btns = document.querySelectorAll('.lang-btn');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('active', btns[i].getAttribute('data-lang') === currentLang);
+        }
+
+        // Static UI labels (textContent only)
+        byId('hdrBadge').textContent = d.hdrBadge;
+        byId('heroSubEl').textContent = d.heroSub;
+        byId('loadingTitle').textContent = d.loadingTitle;
+        byId('loadingDesc').textContent = d.loadingDesc;
+        byId('notFoundTitle').textContent = d.notFoundTitle;
+        byId('notFoundDesc').textContent = d.notFoundDesc;
+        byId('errorTitle').textContent = d.errorTitle;
+        byId('errorDesc').textContent = d.errorDesc;
+        byId('retryBtn').textContent = d.retry;
+        byId('readyTitle').textContent = d.readyTitle;
+        byId('readyDesc').textContent = d.readyDesc;
+        byId('progressTitle').textContent = d.progressTitle;
+        byId('lblTicketNo').textContent = d.lblTicketNo;
+        byId('lblDevice').textContent = d.lblDevice;
+        byId('lblUpdated').textContent = d.lblUpdated;
+        byId('lblTechNote').textContent = d.lblTechNote;
+        byId('lblCost').textContent = d.lblCost;
+        byId('lblCall').textContent = d.lblCall;
+        byId('lblWa').textContent = d.lblWa;
+        byId('lblStore').textContent = d.lblStore;
+        byId('footerNote').textContent = d.footerNote;
+
+        // Shop name
+        var shopName = (state.shop && state.shop.name) ? String(state.shop.name).trim() : '';
+        byId('shopNameEl').textContent = shopName || d.defaultShop;
+
+        // Store button
+        var btnStore = byId('btnStore');
+        if (SCRIPT_ID_RE.test(scriptId)) {
+          btnStore.href = './?s=' + encodeURIComponent(scriptId);
+          btnStore.classList.remove('hidden');
+        } else {
+          btnStore.classList.add('hidden');
+        }
+
+        if (state.view !== 'ticket' || !state.ticket) return;
+
+        var tk = state.ticket;
+        var stCode = STEP_ORDER.indexOf(tk.status) !== -1 ? tk.status : 'repairing';
+        var stepObj = d.steps[STEP_ORDER.indexOf(stCode)] || d.steps[1];
+
+        // Ready banner
+        byId('readyBanner').classList.toggle('hidden', stCode !== 'ready');
+
+        // Status badge
+        var badge = byId('statusBadge');
+        badge.className = 'status-badge st-' + stCode;
+        byId('statusBadgeText').textContent = stepObj.label;
+
+        // Stepper
+        buildStepperDom(stCode, d);
+
+        // Info fields
+        var ticketNoStr = (tk.ticketNo !== undefined && tk.ticketNo !== null) ? String(tk.ticketNo) : '';
+        byId('valTicketNo').textContent = ticketNoStr ? ('#' + ticketNoStr) : '—';
+        byId('valDevice').textContent = tk.device ? String(tk.device) : '—';
+        byId('valUpdated').textContent = formatDateStr(tk.updatedAt, currentLang);
+
+        // Technician customer note (only if non-empty)
+        var noteStr = tk.customerNote ? String(tk.customerNote).trim() : '';
+        var noteCard = byId('noteCard');
+        if (noteStr) {
+          byId('valTechNote').textContent = noteStr;
+          noteCard.classList.remove('hidden');
+        } else {
+          byId('valTechNote').textContent = '';
+          noteCard.classList.add('hidden');
+        }
+
+        // Price card (ONLY if showPrice === true && cost > 0)
+        var costCard = byId('costCard');
+        var numericCost = Number(tk.cost);
+        if (tk.showPrice === true && !isNaN(numericCost) && numericCost > 0) {
+          var formatted = numericCost.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+          var currLbl = formatCurrencyLabel(tk.currency, currentLang);
+          byId('valCost').textContent = formatted + ' ' + currLbl;
+          costCard.classList.remove('hidden');
+        } else {
+          byId('valCost').textContent = '';
+          costCard.classList.add('hidden');
+        }
+
+        // Contact buttons
+        var telNum = state.shop ? sanitizePhoneForTel(state.shop.phone) : '';
+        var waNum = state.shop ? sanitizePhoneForWa(state.shop.whatsapp, state.shop.phone) : '';
+        var btnCall = byId('btnCall');
+        var btnWa = byId('btnWa');
+        var actionsRow = byId('contactActions');
+        var visibleCount = 0;
+
+        if (telNum) {
+          btnCall.href = 'tel:' + telNum;
+          btnCall.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          btnCall.classList.add('hidden');
+        }
+
+        if (waNum) {
+          var waText = d.waTemplate.replace('{ticketNo}', ticketNoStr || '');
+          btnWa.href = 'https://wa.me/' + encodeURIComponent(waNum) + '?text=' + encodeURIComponent(waText);
+          btnWa.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          btnWa.classList.add('hidden');
+        }
+
+        actionsRow.classList.toggle('hidden', visibleCount === 0);
+        actionsRow.classList.toggle('single', visibleCount === 1);
+      }
+
+      async function fetchTicketStatus() {
+        setView('loading');
+        renderUI();
+
+        if (!SCRIPT_ID_RE.test(scriptId) || !TOKEN_RE.test(trackToken)) {
+          setView('not_found');
+          renderUI();
+          return;
+        }
+
+        var endpoint = 'https://script.google.com/macros/s/' + encodeURIComponent(scriptId) + '/exec?track=' + encodeURIComponent(trackToken);
+        try {
+          var resp = await fetch(endpoint, { method: 'GET', redirect: 'follow', cache: 'no-store' });
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          var data = await resp.json();
+
+          if (data && data.shop && typeof data.shop === 'object') {
+            state.shop = data.shop;
+          }
+
+          if (data && data.ok === true && data.ticket && typeof data.ticket === 'object') {
+            state.ticket = data.ticket;
+            setView('ticket');
+            renderUI();
+          } else {
+            state.ticket = null;
+            setView('not_found');
+            renderUI();
+          }
+        } catch (err) {
+          setView('error');
+          renderUI();
+        }
+      }
+
+      // Bind language switcher buttons
+      var langBtns = document.querySelectorAll('.lang-btn');
+      for (var i = 0; i < langBtns.length; i++) {
+        langBtns[i].addEventListener('click', function () {
+          var chosen = this.getAttribute('data-lang');
+          if (chosen === 'ar' || chosen === 'en' || chosen === 'fr') {
+            currentLang = chosen;
+            renderUI();
+          }
+        });
+      }
+
+      byId('retryBtn').addEventListener('click', function () {
+        fetchTicketStatus();
+      });
+
+      fetchTicketStatus();
+    })();
+  </script>
+</body>
+</html>
